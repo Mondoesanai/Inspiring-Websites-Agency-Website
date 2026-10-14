@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BUSINESS}} — a look at what your site could do</title>
+<meta name="description" content="A focused preview built for {{BUSINESS}} in {{CITY}}.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------------------
+   One colour in, everything derived. The brief sets --brand; every surface,
+   shadow and accent below is a relation to it, which is why a new prospect is
+   a one-line change rather than a re-design.
+   --------------------------------------------------------------------------- */
+:root {
+  --brand: {{BRAND}};
+  --brand-deep: color-mix(in oklab, var(--brand) 72%, #120b06);
+  --brand-lift: color-mix(in oklab, var(--brand) 32%, white);
+  --ink: #15110e;
+  --ink-soft: #4b423b;
+  --paper: #fbf7f3;
+  --surface: #ffffff;
+  --surface-sunk: color-mix(in oklab, var(--brand) 5%, var(--paper));
+  --line: color-mix(in oklab, var(--brand) 14%, #e4dcd4);
+
+  /* Spacing tokens, used everywhere. No arbitrary values. */
+  --s1: 0.5rem;  --s2: 0.875rem; --s3: 1.5rem;
+  --s4: 2.5rem;  --s5: 4rem;     --s6: 6.5rem;
+
+  /* Layered, brand-tinted shadows: base -> elevated -> floating. */
+  --sh-1: 0 1px 2px color-mix(in oklab, var(--brand) 18%, transparent),
+          0 2px 6px color-mix(in oklab, var(--brand) 10%, transparent);
+  --sh-2: 0 2px 4px color-mix(in oklab, var(--brand) 14%, transparent),
+          0 8px 20px color-mix(in oklab, var(--brand) 12%, transparent),
+          0 18px 44px color-mix(in oklab, var(--brand) 8%, transparent);
+  --sh-3: 0 4px 8px color-mix(in oklab, var(--brand) 12%, transparent),
+          0 16px 36px color-mix(in oklab, var(--brand) 14%, transparent),
+          0 40px 90px color-mix(in oklab, var(--brand) 10%, transparent);
+
+  --spring: 420ms cubic-bezier(.16,.84,.32,1.04);
+  --ease: 260ms cubic-bezier(.22,.61,.36,1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #f6efe9; --ink-soft: #c2b4a9;
+    --paper: #16110d; --surface: #1e1813;
+    --surface-sunk: color-mix(in oklab, var(--brand) 12%, #14100c);
+    --line: color-mix(in oklab, var(--brand) 26%, #352b23);
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #f6efe9; --ink-soft: #c2b4a9;
+  --paper: #16110d; --surface: #1e1813;
+  --surface-sunk: color-mix(in oklab, var(--brand) 12%, #14100c);
+  --line: color-mix(in oklab, var(--brand) 26%, #352b23);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.04; margin: 0; }
+h1 { font-size: clamp(2.3rem, 7.2vw, 4.4rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); letter-spacing: -0.025em; }
+h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 760px) { .wrap { padding: 0 var(--s4); } }
+
+/* Grain, so the gradients have somewhere to sit. */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .035; mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grain { mix-blend-mode: screen; opacity: .05; } }
+
+/* --- the strip that says who made this and why ---------------------------- */
+.ribbon {
+  position: relative; z-index: 2;
+  background: var(--brand-deep); color: #fff;
+  font-size: .8125rem; letter-spacing: .01em;
+  padding: var(--s2) 0;
+}
+.ribbon .wrap { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: baseline; }
+.ribbon strong { font-weight: 600; }
+.ribbon span { opacity: .78; }
+
+/* --- hero ----------------------------------------------------------------- */
+.hero { position: relative; z-index: 1; padding: var(--s5) 0 var(--s4); overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -30% -10% auto -10%; height: 150%; z-index: -1;
+  background:
+    radial-gradient(44rem 30rem at 12% 8%, color-mix(in oklab, var(--brand) 26%, transparent), transparent 62%),
+    radial-gradient(34rem 26rem at 86% 6%, color-mix(in oklab, var(--brand-lift) 44%, transparent), transparent 66%),
+    radial-gradient(60rem 40rem at 50% 108%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 70%);
+}
+.hero-grid { display: grid; gap: var(--s4); }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr .95fr; align-items: center; gap: var(--s5); } }
+
+/* The photo comes FIRST on mobile. A stacking hero that leads with text puts
+   the only interesting thing below the fold. */
+.hero-photo { order: -1; }
+@media (min-width: 900px) { .hero-photo { order: 0; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--brand-deep); background: color-mix(in oklab, var(--brand) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand) 24%, transparent);
+  padding: .4rem .7rem; border-radius: 999px; margin-bottom: var(--s3);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow { color: var(--brand-lift); } }
+.hero p.lede { margin-top: var(--s3); font-size: 1.1875rem; color: var(--ink-soft); max-width: 34ch; }
+
+.shot { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--sh-3); }
+.shot img { width: 100%; }
+/* Gradient overlay + a brand treatment layer, so a stock photo reads as part
+   of the page rather than pasted onto it. */
+.shot::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.58), rgba(0,0,0,0) 58%);
+}
+.shot::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: var(--brand); mix-blend-mode: multiply; opacity: .13;
+}
+.shot figcaption {
+  position: absolute; left: var(--s3); right: var(--s3); bottom: var(--s3); z-index: 3;
+  color: #fff; font-size: .9375rem; font-weight: 500; text-shadow: 0 1px 10px rgba(0,0,0,.5);
+}
+
+/* --- buttons -------------------------------------------------------------- */
+.row { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: 600 1rem/1 Inter, sans-serif; text-decoration: none; cursor: pointer;
+  padding: .95rem 1.35rem; border-radius: 12px; border: 1px solid transparent;
+  transition: transform var(--spring), box-shadow var(--ease), background-color var(--ease), color var(--ease);
+}
+.btn-primary { background: var(--brand-deep); color: #fff; box-shadow: var(--sh-2); }
+.btn-primary:hover { transform: translateY(-2px) scale(1.012); box-shadow: var(--sh-3); }
+.btn-primary:active { transform: translateY(0) scale(.994); box-shadow: var(--sh-1); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--sh-1); }
+.btn-ghost:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
+.btn-ghost:active { transform: translateY(0) scale(.994); }
+.btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn, .shot, .card { transition-duration: 1ms; } }
+
+/* --- the one measured finding -------------------------------------------- */
+.finding { position: relative; z-index: 1; padding: var(--s5) 0; }
+.finding-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; padding: var(--s4); box-shadow: var(--sh-2);
+  display: grid; gap: var(--s4);
+}
+@media (min-width: 820px) { .finding-card { grid-template-columns: auto 1fr; align-items: start; gap: var(--s5); } }
+.metric { text-align: left; }
+.metric .big {
+  font-family: Fraunces, serif; font-weight: 700; font-size: clamp(3.4rem, 11vw, 5.2rem);
+  line-height: .92; letter-spacing: -0.04em; color: var(--brand-deep);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .metric .big { color: var(--brand-lift); } }
+.metric .unit { font-size: .8125rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+.finding h2 { margin-bottom: var(--s2); }
+.finding p + p { margin-top: var(--s2); }
+.finding .consequence { color: var(--ink-soft); }
+/* Provenance, in smaller type but never omitted — the number is only worth
+   anything if the reader can go and check it. */
+.provenance {
+  margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line);
+  font-size: .8125rem; color: var(--ink-soft);
+}
+
+/* --- the comparison ------------------------------------------------------- */
+.compare { background: var(--surface-sunk); padding: var(--s5) 0; position: relative; z-index: 1; }
+.bars { display: grid; gap: var(--s3); margin-top: var(--s4); max-width: 44rem; }
+.bar-row { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: var(--s2); align-items: center; font-size: .9375rem; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 5.5rem 1fr auto; font-size: .875rem; } }
+.bar-track { height: 14px; background: color-mix(in oklab, var(--brand) 10%, transparent); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); transition: transform 900ms cubic-bezier(.16,.84,.32,1); }
+.bar-fill.theirs { background: color-mix(in oklab, var(--brand) 62%, #6b6b6b); }
+.bar-fill.ours { background: var(--brand-deep); }
+.bar-row.shown .bar-fill { transform: scaleX(var(--pct)); }
+.bar-row strong { font-variant-numeric: tabular-nums; }
+
+/* --- services, as text, not an icon grid --------------------------------- */
+.services { padding: var(--s5) 0; position: relative; z-index: 1; }
+.svc-list { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); list-style: none; padding: 0; }
+.svc-list li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .55rem 1rem; font-size: .9375rem; box-shadow: var(--sh-1);
+}
+.svc-grid { display: grid; gap: var(--s4); align-items: center; }
+@media (min-width: 880px) { .svc-grid { grid-template-columns: 1fr 1fr; gap: var(--s5); } }
+.svc-grid .shot { border-radius: 16px; }
+
+/* --- close --------------------------------------------------------------- */
+.close { padding: var(--s5) 0 var(--s6); position: relative; z-index: 1; }
+.close-card {
+  background: var(--brand-deep); color: #fff; border-radius: 22px;
+  padding: var(--s4); box-shadow: var(--sh-3); overflow: hidden; position: relative;
+}
+.close-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(28rem 20rem at 85% 0%, rgba(255,255,255,.17), transparent 68%);
+}
+.close-card > * { position: relative; z-index: 1; }
+.close-card h2 { color: #fff; }
+.close-card p { margin-top: var(--s2); opacity: .88; max-width: 48ch; }
+.close-card .btn-primary { background: #fff; color: var(--brand-deep); }
+
+footer { padding: var(--s4) 0; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--ink-soft); }
+
+/* Reveal: opacity and translateY only. Never a sideways translate — on a
+   narrow viewport that is what pushes the page wider than the screen. */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--ease), transform var(--spring); }
+.reveal.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="4"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<div class="ribbon">
+  <div class="wrap">
+    <strong>A preview built for {{BUSINESS}}</strong>
+    <span>by {{OWNER_BUSINESS}} · not published anywhere · {{MEASURED_ON}}</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">{{CITY}}</span>
+      <h1>{{BUSINESS}}</h1>
+      <p class="lede">{{TAGLINE}}</p>
+      <div class="row">
+        <a class="btn btn-primary" href="{{CALL_URL}}">Talk it through</a>
+        <a class="btn btn-ghost" href="tel:{{PHONE_RAW}}">{{PHONE}}</a>
+      </div>
+    </div>
+    <figure class="shot hero-photo">
+      <img src="{{PHOTO1}}" alt="{{PHOTO1_ALT}}" width="1600" height="1100">
+      <figcaption>{{PHOTO1_ALT}}</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="finding">
+  <div class="wrap">
+    <div class="finding-card reveal">
+      <div class="metric">
+        <div class="big">{{FINDING_MEASURED}}</div>
+        <div class="unit">measured on your site</div>
+      </div>
+      <div>
+        <h2>{{FINDING_HEADLINE}}</h2>
+        <p class="consequence">{{FINDING_CONSEQUENCE}}</p>
+        <p class="provenance">{{FINDING_BENCHMARK}}. Measured with {{FINDING_SOURCE}} on {{MEASURED_ON}} against {{CURRENT_SITE}} — you can run the same check yourself. If this is already in hand, say so and I will leave it there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2 class="reveal">{{PROOF_CLAIM}}</h2>
+    <div class="bars">
+      <div class="bar-row reveal" style="--pct: 1">
+        <span>Your site now</span>
+        <div class="bar-track"><div class="bar-fill theirs"></div></div>
+        <strong>{{FINDING_MEASURED}}</strong>
+      </div>
+      <div class="bar-row reveal" style="--pct: {{PROOF_RATIO}}">
+        <span>This page</span>
+        <div class="bar-track"><div class="bar-fill ours"></div></div>
+        <strong>{{PROOF_MEASURED}}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap svc-grid">
+    <div>
+      <h2 class="reveal">What you do</h2>
+      <ul class="svc-list reveal">{{SERVICES}}</ul>
+    </div>
+    {{PHOTO2_BLOCK}}
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <div class="close-card reveal">
+      <h2>This is one page, not a finished site</h2>
+      <p>It exists so the call has something concrete in it. Nothing here is published, indexed or shared — it is yours to keep either way.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="{{CALL_URL}}">Pick a time</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    {{OWNER_NAME}} · {{OWNER_BUSINESS}} · {{OWNER_PHONE}} — built for {{BUSINESS}} and shown only to them.
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll, and start the bars only when they are actually looked at.
+// transform and opacity only.
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('shown'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+}());
+</script>
+</body>
+</html>

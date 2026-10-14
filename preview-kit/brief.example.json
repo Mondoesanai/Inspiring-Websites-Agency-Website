@@ -1,0 +1,45 @@
+{
+  "_comment": "The whole brief. Everything the owner fills in after a confirmed booking. Twelve fields and two photos — that is the point.",
+
+  "business": "Reyes Ironworks",
+  "tagline": "Custom gates, railings and structural steel in Plano since 2009",
+  "city": "Plano, Texas",
+  "phone": "(972) 555-0143",
+  "currentSite": "https://reyesironworks.test",
+
+  "brand": {
+    "_comment": "One colour. Everything else is derived in the template.",
+    "primary": "#9A3412",
+    "mood": "warm-metal"
+  },
+
+  "finding": {
+    "_comment": "The ONE measured thing from the audit. A number, its source, its date. Never an opinion.",
+    "headline": "Your site takes 6.4 seconds to show anything on a phone",
+    "measured": "6.4s",
+    "benchmark": "Google treats anything over 2.5s as poor",
+    "source": "PageSpeed Insights, mobile",
+    "measuredOn": "2026-10-14",
+    "consequence": "Roughly half of visitors leave before the first image appears, and Google ranks slower pages lower for the searches you want."
+  },
+
+  "proof": {
+    "_comment": "What the owner is prepared to say on the call, and nothing more.",
+    "claim": "The version below loads in under a second on the same connection.",
+    "measured": "0.9s"
+  },
+
+  "photos": [
+    { "src": "https://placehold.co/1600x1100", "alt": "A finished wrought-iron driveway gate" },
+    { "src": "https://placehold.co/800x900", "alt": "A welder working on a railing section" }
+  ],
+
+  "services": ["Driveway gates", "Stair & balcony railings", "Structural steel", "Repair & refinishing"],
+
+  "owner": {
+    "name": "Mondoe Davis",
+    "business": "Inspiring Websites LLC",
+    "phone": "(833) 766-9043",
+    "callUrl": "#"
+  }
+}
